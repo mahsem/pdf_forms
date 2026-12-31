@@ -28,7 +28,7 @@ def get_context(context):
 
 
 # nosemgrep: frappe-semgrep-rules.rules.security.guest-whitelisted-method - Developer mode only, reviewed by security team
-@frappe.whitelist(methods=["POST"], allow_guest=True)
+@frappe.whitelist(methods=["POST"], allow_guest=True, rate_limit=None)
 def get_context_for_dev():
 	if not frappe.conf.developer_mode:
 		frappe.throw(_("This method is only meant for developer mode"))
